@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Khánh Duy - Backend Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CẤU HÌNH GIAO DIỆN NGUYỄN KHÁNH DUY --- */
+        :root {
+            --primary-color: #009688;    /* Xanh Ngọc Lục Bảo - Màu chủ đạo mới */
+            --secondary-color: #263238;  /* Xám đen đậm - Tạo độ tương phản */
+            --bg-light: #e0f2f1;         /* Nền xanh bạc hà rất nhạt */
+            --text-dark: #212121;
+            --text-gray: #546e7a;
+            --white: #ffffff;
+            --border-light: rgba(255,255,255,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            /* Đổi font sang Roboto cho hiện đại, cứng cáp hơn Lato */
+            font-family: 'Roboto', sans-serif; 
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Font tiêu đề kiểu Monospace (giống code) */
+        h1, h2, h3, h4 { font-family: 'Roboto Mono', monospace; }
+
+        /* MENU NAV */
+        .navbar {
+            position: fixed;
+            top: 0; right: 0;
+            padding: 25px 60px;
+            z-index: 999;
+            background: rgba(38, 50, 56, 0.9); /* Nền tối mờ */
+            backdrop-filter: blur(5px);
+        }
+        .navbar a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .navbar a:hover { color: white; }
+
+        /* HERO SECTION */
+        .hero-split {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Cột trái: Ảnh nền Code/Server */
+        .hero-left {
+            width: 55%;
+            /* Đổi ảnh nền sang phong cách Coding/Dark */
+            background-image: url('https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(30%); /* Làm ảnh trầm xuống */
+        }
+
+        /* Cột phải: Thông tin */
+        .hero-right {
+            width: 45%;
+            background-color: var(--secondary-color); /* Nền tối */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px; /* Bo góc vuông thay vì tròn hoàn toàn */
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-name {
+            font-size: 38px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-role {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            color: var(--primary-color);
+            font-weight: bold;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 0;
+            margin-bottom: 10px;
+            width: 100%;
+            max-width: 350px;
+            transition: 0.3s;
+        }
+        .info-box:hover { padding-left: 10px; border-color: var(--primary-color); }
+
+        .info-box p { font-size: 14px; margin: 0; letter-spacing: 0.5px; font-family: 'Roboto Mono', monospace; }
+
+        .social-links { margin: 30px 0; }
+        .social-links a {
+            color: white; font-size: 22px; margin: 0 15px; transition: 0.3s;
+        }
+        .social-links a:hover { color: var(--primary-color); transform: scale(1.1); }
+
+        /* BUTTON CV */
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+            padding: 14px 40px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            margin-top: 10px;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        .btn-download:hover { background: white; color: var(--secondary-color); }
+
+        /* SECTIONS GENERAL */
+        .section-padding { padding: 90px 20px; }
+        .bg-light { background-color: var(--bg-light); }
+        .bg-white { background-color: white; }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title {
+            font-size: 32px; color: var(--secondary-color); margin-bottom: 10px; font-weight: 700;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .section-subtitle {
+            display: block; margin-top: 15px;
+            font-size: 12px; letter-spacing: 3px; color: var(--text-gray); text-transform: uppercase;
+        }
+
+        /* ABOUT */
+        .about-text {
+            max-width: 800px; margin: 0 auto; text-align: justify; font-size: 16px; color: var(--text-gray);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 20px;
+        }
+
+        /* RESUME (2 Columns) */
+        .resume-container {
+            display: flex; flex-wrap: wrap; max-width: 1100px; margin: 0 auto;
+        }
+        .resume-col { flex: 1; min-width: 350px; padding: 0 30px; }
+        
+        .resume-group-title {
+            font-size: 22px; color: var(--secondary-color); margin-bottom: 40px; 
+            border-left: 5px solid var(--primary-color); padding-left: 15px;
+        }
+
+        .resume-item { display: flex; margin-bottom: 40px; position: relative; }
+        /* Đường kẻ dọc nối các mốc thời gian */
+        .resume-item::before {
+            content: ''; position: absolute; left: 96px; top: 0; bottom: -40px; width: 1px; background: #ddd;
+        }
+        .resume-item:last-child::before { display: none; }
+
+        .resume-time {
+            width: 85px; font-weight: 700; font-size: 13px; color: var(--primary-color); flex-shrink: 0; margin-top: 4px; font-family: 'Roboto Mono', monospace;
+        }
+        .resume-content { padding-left: 30px; }
+        .resume-content h4 { font-size: 18px; margin-bottom: 5px; color: var(--secondary-color); }
+        .resume-content span {
+            font-size: 13px; color: #78909c; font-weight: 600; display: block; margin-bottom: 10px;
+        }
+        .resume-content p { font-size: 14px; color: var(--text-gray); }
+
+        /* SKILLS */
+        .skill-bar { margin-bottom: 25px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; font-family: 'Roboto Mono', monospace; }
+        .progress-bg { width: 100%; height: 6px; background: #cfd8dc; border-radius: 3px; }
+        .progress-fill { height: 100%; background: var(--primary-color); border-radius: 3px; }
+
+        /* FOOTER */
+        .footer { background: var(--secondary-color); color: white; text-align: center; padding: 40px 20px; font-size: 13px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-split { flex-direction: column; }
+            .hero-left { width: 100%; height: 250px; }
+            .hero-right { width: 100%; padding: 60px 20px; border-left: none; border-top: 5px solid var(--primary-color); }
+            .navbar { width: 100%; text-align: center; padding: 15px; background: var(--secondary-color); position: relative; }
+            .navbar a { margin: 0 10px; font-size: 11px; }
+            .resume-col { padding: 0; margin-bottom: 40px; }
+            .resume-item::before { left: -10px; display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#about">Tổng quan</a>
+        <a href="#resume">Dự án & Kinh nghiệm</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <div class="hero-split">
+        <div class="hero-left"></div>
+        <div class="hero-right">
+            <img src="avatar.jpg" alt="Nguyễn Khánh Duy" class="avatar">
+            
+            <h1 class="hero-name">Nguyễn Khánh Duy</h1>
+            <p class="hero-role">&lt; BACKEND DEVELOPER • SOFTWARE ENGINEER /&gt;</p>
+            
+            <div class="info-box">
+                <p><i class="fas fa-calendar-alt"></i> 30/12/2004</p>
+                <p><i class="fas fa-map-marker-alt"></i> Ninh Kiều, Cần Thơ</p>
+            </div>
+
+            <div class="info-box">
+                <p><i class="fas fa-envelope"></i> khanhduy.dev@gmail.com</p>
+                <p><i class="fas fa-phone"></i> 0328 159 801</p>
+            </div>
+
+<div class="social-links">
+                <a href="https://github.com/duy221270" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/khanhdy3012/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/nguyen.khanh.duy.569349" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            
+            <a href="#" class="btn-download">Download CV (PDF)</a>
+        </div>
+    </div>
+
+    <section id="about" class="section-padding bg-light">
+        <div class="section-header">
+            <h2 class="section-title">Giới Thiệu</h2>
+            <span class="section-subtitle">SYSTEM MINDSET</span>
+        </div>
+        <p class="about-text">
+            Chào bạn, tôi là <strong>Khánh Duy</strong>, một lập trình viên đam mê xây dựng "phần chìm của tảng băng trôi" - nơi vận hành logic của mọi hệ thống phần mềm.
+            <br><br>
+            Khác với việc tập trung vào giao diện bề nổi, tôi tìm thấy hứng thú trong việc <strong>thiết kế cơ sở dữ liệu</strong>, tối ưu hóa <strong>API</strong> và xây dựng các hệ thống có khả năng mở rộng (Scalable).
+            Với nền tảng tư duy thuật toán vững chắc và kỹ năng giải quyết vấn đề (Problem Solving), tôi hướng đến mục tiêu trở thành một <strong>Solution Architect</strong> trong tương lai.
+        </p>
+    </section>
+
+    <section id="resume" class="section-padding bg-white">
+        <div class="resume-container">
+            
+            <div class="resume-col">
+                <h3 class="resume-group-title">Kinh Nghiệm & Dự Án</h3>
+
+                <div class="resume-item">
+                    <div class="resume-time">Hiện tại</div>
+                    <div class="resume-content">
+                        <h4>Backend Developer (Freelance)</h4>
+                        <span>Dự án: E-commerce System API</span>
+                        <p>
+                            • Xây dựng hệ thống RESTful API cho nền tảng thương mại điện tử.<br>
+                            • Thiết kế Database (MySQL) quản lý hàng ngàn sản phẩm và đơn hàng.<br>
+                            • Tích hợp cổng thanh toán VNPay và xác thực người dùng bằng JWT.<br>
+                            • Stack: Java (Spring Boot), Hibernate, MySQL.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="resume-time">2023</div>
+                    <div class="resume-content">
+                        <h4>Dự án: Quản lý Nhân sự (HRM)</h4>
+                        <span>Đồ án chuyên ngành</span>
+                        <p>
+                            • Phát triển ứng dụng Desktop quản lý chấm công và tính lương.<br>
+                            • Tối ưu hóa các câu lệnh SQL phức tạp để xuất báo cáo nhanh chóng.<br>
+                            • Áp dụng mô hình MVC để tổ chức source code.<br>
+                            • Stack: C# (.NET Framework), SQL Server.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="resume-time">2022</div>
+                    <div class="resume-content">
+                        <h4>Bot Tự động hóa & Tooling</h4>
+                        <span>Dự án cá nhân</span>
+                        <p>
+                            • Viết script Python để thu thập dữ liệu (Crawl data) từ các trang tin tức.<br>
+                            • Tạo Telegram Bot tự động thông báo lịch học và thời tiết.<br>
+                            • Stack: Python, Selenium, Telegram API.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-col" id="skills">
+                <h3 class="resume-group-title">Kỹ Năng & Học Vấn</h3>
+
+                <div class="resume-item">
+                    <div class="resume-time">2022 - Nay</div>
+                    <div class="resume-content">
+                        <h4>Đại học Nam Cần Thơ</h4>
+                        <span>Kỹ sư Phần mềm (Software Engineering)</span>
+                        <p>• Tập trung nghiên cứu về Cấu trúc dữ liệu & Giải thuật, Hệ quản trị CSDL và Kiến trúc phần mềm.<br>
+                        • Điểm mạnh: Tư duy logic, làm việc nhóm theo mô hình Agile/Scrum.</p>
+                    </div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="resume-time">Chứng chỉ</div>
+                    <div class="resume-content">
+                        <h4>SQL Database & Java Core</h4>
+                        <span>HackerRank & Udemy Certified</span>
+                        <p>Đạt chứng chỉ 5 sao giải thuật trên HackerRank và hoàn thành khóa học Spring Boot chuyên sâu.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Java / Spring Boot</span><span>85%</span></div>
+                        <div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Database (MySQL / SQL Server)</span><span>90%</span></div>
+                        <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>C# / .NET</span><span>75%</span></div>
+                        <div class="progress-bg"><div class="progress-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Git / Docker Basic</span><span>70%</span></div>
+                        <div class="progress-bg"><div class="progress-fill" style="width: 70%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div style="margin-bottom: 20px;">
+            <h2 style="font-size: 24px; font-family: 'Roboto Mono', monospace; margin-bottom: 10px;">&lt; Ready to Code /&gt;</h2>
+            <p>Tôi đang tìm kiếm cơ hội Thực tập sinh Backend / .NET Developer</p>
+        </div>
+        <p>&copy; 2026 Nguyễn Khánh Duy. Built with Code & Coffee <i class="fas fa-coffee"></i></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* --- CẤU HÌNH GIAO DIỆN NGUYỄN KHÁNH DUY --- */
+:root {
+    --primary-color: #009688;    /* Xanh Ngọc Lục Bảo */
+    --secondary-color: #263238;  /* Xám đen đậm */
+    --bg-light: #e0f2f1;         /* Nền xanh bạc hà nhạt */
+    --text-dark: #212121;
+    --text-gray: #546e7a;
+    --white: #ffffff;
+    --border-light: rgba(255,255,255,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+    font-family: 'Roboto', sans-serif; 
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Roboto Mono', monospace; }
+
+/* MENU NAV */
+.navbar {
+    position: fixed;
+    top: 0; right: 0;
+    padding: 25px 60px;
+    z-index: 999;
+    background: rgba(38, 50, 56, 0.9);
+    backdrop-filter: blur(5px);
+}
+.navbar a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+.navbar a:hover { color: white; }
+
+/* HERO SECTION */
+.hero-split {
+    display: flex;
+    min-height: 100vh;
+}
+
+.hero-left {
+    width: 55%;
+    background-image: url('https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(30%);
+}
+
+.hero-right {
+    width: 45%;
+    background-color: var(--secondary-color);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.hero-name {
+    font-size: 38px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.hero-role {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+    color: var(--primary-color);
+    font-weight: bold;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 15px;
+    border-radius: 4px;
+}
+
+.info-box {
+    border-bottom: 1px solid var(--border-light);
+    padding: 15px 0;
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 350px;
+    transition: 0.3s;
+}
+.info-box:hover { padding-left: 10px; border-color: var(--primary-color); }
+
+.info-box p { font-size: 14px; margin: 0; letter-spacing: 0.5px; font-family: 'Roboto Mono', monospace; }
+
+.social-links { margin: 30px 0; }
+.social-links a {
+    color: white; font-size: 22px; margin: 0 15px; transition: 0.3s;
+}
+.social-links a:hover { color: var(--primary-color); transform: scale(1.1); }
+
+/* BUTTON CV */
+.btn-download {
+    background: var(--primary-color);
+    color: white;
+    padding: 14px 40px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    margin-top: 10px;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+.btn-download:hover { background: white; color: var(--secondary-color); }
+
+/* SECTIONS GENERAL */
+.section-padding { padding: 90px 20px; }
+.bg-light { background-color: var(--bg-light); }
+.bg-white { background-color: white; }
+
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-title {
+    font-size: 32px; color: var(--secondary-color); margin-bottom: 10px; font-weight: 700;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+.section-subtitle {
+    display: block; margin-top: 15px;
+    font-size: 12px; letter-spacing: 3px; color: var(--text-gray); text-transform: uppercase;
+}
+
+/* ABOUT */
+.about-text {
+    max-width: 800px; margin: 0 auto; text-align: justify; font-size: 16px; color: var(--text-gray);
+    border-left: 4px solid var(--primary-color);
+    padding-left: 20px;
+}
+
+/* RESUME (2 Columns) */
+.resume-container {
+    display: flex; flex-wrap: wrap; max-width: 1100px; margin: 0 auto;
+}
+.resume-col { flex: 1; min-width: 350px; padding: 0 30px; }
+
+.resume-group-title {
+    font-size: 22px; color: var(--secondary-color); margin-bottom: 40px; 
+    border-left: 5px solid var(--primary-color); padding-left: 15px;
+}
+
+.resume-item { display: flex; margin-bottom: 40px; position: relative; }
+/* Đường kẻ dọc */
+.resume-item::before {
+    content: ''; position: absolute; left: 96px; top: 0; bottom: -40px; width: 1px; background: #ddd;
+}
+.resume-item:last-child::before { display: none; }
+
+.resume-time {
+    width: 85px; font-weight: 700; font-size: 13px; color: var(--primary-color); flex-shrink: 0; margin-top: 4px; font-family: 'Roboto Mono', monospace;
+}
+.resume-content { padding-left: 30px; }
+.resume-content h4 { font-size: 18px; margin-bottom: 5px; color: var(--secondary-color); }
+.resume-content span {
+    font-size: 13px; color: #78909c; font-weight: 600; display: block; margin-bottom: 10px;
+}
+.resume-content p { font-size: 14px; color: var(--text-gray); }
+
+/* SKILLS */
+.skill-bar { margin-bottom: 25px; }
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; font-family: 'Roboto Mono', monospace; }
+.progress-bg { width: 100%; height: 6px; background: #cfd8dc; border-radius: 3px; }
+.progress-fill { height: 100%; background: var(--primary-color); border-radius: 3px; }
+
+/* FOOTER */
+.footer { background: var(--secondary-color); color: white; text-align: center; padding: 40px 20px; font-size: 13px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero-split { flex-direction: column; }
+    .hero-left { width: 100%; height: 250px; }
+    .hero-right { width: 100%; padding: 60px 20px; border-left: none; border-top: 5px solid var(--primary-color); }
+    .navbar { width: 100%; text-align: center; padding: 15px; background: var(--secondary-color); position: relative; }
+    .navbar a { margin: 0 10px; font-size: 11px; }
+    .resume-col { padding: 0; margin-bottom: 40px; }
+    .resume-item::before { left: -10px; display: none; }
+}
